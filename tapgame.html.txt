@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Tap Game 🚀</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial;
+      background: #111;
+      color: white;
+    }
+    h1 {
+      margin-top: 20px;
+    }
+    #score {
+      font-size: 30px;
+      margin: 10px;
+    }
+    #tapBtn {
+      padding: 20px 40px;
+      font-size: 24px;
+      background: red;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      margin-top: 20px;
+    }
+    #tapBtn:active {
+      background: orange;
+    }
+    #gameOver {
+      font-size: 28px;
+      margin-top: 20px;
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>🔥 Tap Game</h1>
+<div id="score">Score: 0</div>
+<div id="highScore">High Score: 0</div>
+<div id="tapsLeft">Taps Left: 30</div>
+
+<button id="tapBtn">TAP 🚀</button>
+
+<div id="gameOver">🎉 Game Over!</div>
+<button onclick="restartGame()">Restart</button>
+
+<script>
+let score = 0;
+let highScore = 0;
+let tapCount = 0;
+let maxTaps = 30;
+
+document.getElementById("tapBtn").onclick = function() {
+  if (tapCount < maxTaps) {
+    score++;
+    tapCount++;
+
+    document.getElementById("score").innerText = "Score: " + score;
+    document.getElementById("tapsLeft").innerText = "Taps Left: " + (maxTaps - tapCount);
+
+    if (score > highScore) {
+      highScore = score;
+      document.getElementById("highScore").innerText = "High Score: " + highScore;
+    }
+
+    if (tapCount >= maxTaps) {
+      document.getElementById("gameOver").style.display = "block";
+    }
+  }
+};
+
+function restartGame() {
+  score = 0;
+  tapCount = 0;
+
+  document.getElementById("score").innerText = "Score: 0";
+  document.getElementById("tapsLeft").innerText = "Taps Left: 30";
+  document.getElementById("gameOver").style.display = "none";
+}
+</script>
+
+</body>
+</html>
